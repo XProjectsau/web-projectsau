@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Autoevaluacion IGTM - Observatorio de la Gestion Tecnologica de la Microempresa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{--blue:#1565c0;--blue2:#1e88e5;--ink:#1a2230;--muted:#55627a;--line:#e3e8f0;--panel:#f6f8fb;--ok:#2e9e5b;--warn:#e0a52b;--bad:#d24b4b;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:var(--ink);line-height:1.6;}
+  .wrap{max-width:920px;margin:0 auto;padding:2rem 1.25rem 4rem;}
+  header.top{text-align:center;padding:1rem 0 1.5rem;border-bottom:1px solid var(--line);margin-bottom:1.5rem;}
+  .eyebrow{font-size:.7rem;letter-spacing:3px;text-transform:uppercase;color:var(--blue);font-weight:700;}
+  header.top h1{font-size:1.5rem;font-weight:800;margin:.4rem 0;letter-spacing:-.3px;}
+  header.top p{color:var(--muted);font-size:.92rem;max-width:640px;margin:0 auto;}
+  .badges{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-top:.9rem;}
+  .badge{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:.25rem .8rem;font-size:.75rem;color:var(--muted);font-weight:600;}
+  .intro{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1rem 1.2rem;font-size:.88rem;color:var(--muted);margin-bottom:1.5rem;}
+  .dim{border:1px solid var(--line);border-radius:12px;margin-bottom:1rem;overflow:hidden;}
+  .dim h3{background:var(--panel);padding:.8rem 1rem;font-size:1rem;font-weight:700;display:flex;align-items:center;gap:.6rem;border-bottom:1px solid var(--line);}
+  .dim h3 .n{width:26px;height:26px;flex:none;border-radius:7px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:800;}
+  .q{padding:.85rem 1rem;border-bottom:1px solid var(--line);}
+  .q:last-child{border-bottom:none;}
+  .q .txt{font-size:.9rem;margin-bottom:.55rem;font-weight:500;}
+  .opts{display:flex;gap:.4rem;flex-wrap:wrap;}
+  .opts label{flex:1;min-width:100px;border:1px solid var(--line);border-radius:8px;padding:.4rem .3rem;text-align:center;font-size:.72rem;color:var(--muted);cursor:pointer;transition:all .15s;user-select:none;}
+  .opts input{display:none;}
+  .opts label:hover{border-color:var(--blue2);}
+  .opts input:checked+span{color:#fff;}
+  .opts label.sel{background:var(--blue);border-color:var(--blue);color:#fff;}
+  .actions{display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center;margin-top:1.5rem;}
+  .btn{border:none;border-radius:40px;padding:.8rem 2rem;font-size:.9rem;font-weight:700;cursor:pointer;font-family:inherit;transition:all .2s;}
+  .btn-primary{background:var(--blue);color:#fff;}
+  .btn-primary:hover{background:#0f4c95;}
+  .btn-outline{background:#fff;border:1.5px solid var(--line);color:var(--muted);}
+  .btn-outline:hover{border-color:var(--blue);color:var(--blue);}
+  .progress{position:sticky;top:0;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);padding:.6rem 0;z-index:10;border-bottom:1px solid var(--line);margin-bottom:1rem;}
+  .bar{height:8px;background:var(--panel);border-radius:6px;overflow:hidden;}
+  .bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue2),var(--blue));transition:width .3s;}
+  .progress .lbl{font-size:.75rem;color:var(--muted);margin-top:.3rem;text-align:center;}
+  /* results */
+  #result{display:none;}
+  .score-hero{display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1.5rem;margin-bottom:1.5rem;}
+  .igtm-num{font-family:'JetBrains Mono',monospace;font-size:3.4rem;font-weight:700;line-height:1;}
+  .igtm-side{flex:1;min-width:220px;}
+  .igtm-band{display:inline-block;padding:.3rem .9rem;border-radius:20px;font-size:.8rem;font-weight:700;color:#fff;margin-bottom:.4rem;}
+  .igtm-side p{font-size:.85rem;color:var(--muted);}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-bottom:1.5rem;}
+  @media(max-width:720px){.grid2{grid-template-columns:1fr;}}
+  .card{border:1px solid var(--line);border-radius:12px;padding:1rem 1.2rem;}
+  .card h4{font-size:.95rem;font-weight:700;margin-bottom:.8rem;}
+  canvas{max-width:100%;display:block;margin:0 auto;}
+  .dimrow{display:flex;align-items:center;gap:.6rem;margin-bottom:.5rem;font-size:.82rem;}
+  .dimrow .nm{width:120px;flex:none;color:var(--muted);}
+  .dimrow .track{flex:1;height:9px;background:var(--panel);border-radius:6px;overflow:hidden;}
+  .dimrow .track>i{display:block;height:100%;border-radius:6px;}
+  .dimrow .v{width:26px;text-align:right;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:.78rem;}
+  .recs{border:1px solid var(--line);border-radius:12px;padding:1rem 1.2rem;margin-bottom:1.5rem;}
+  .recs h4{font-size:.95rem;font-weight:700;margin-bottom:.7rem;}
+  .rec{border-left:3px solid var(--warn);background:#fffdf7;padding:.6rem .9rem;border-radius:6px;margin-bottom:.6rem;font-size:.85rem;}
+  .rec b{color:var(--ink);}
+  .note{font-size:.78rem;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:.8rem 1rem;margin-top:1rem;}
+  footer{text-align:center;font-size:.75rem;color:var(--muted);margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);}
+  .warnmsg{display:none;color:var(--bad);font-size:.82rem;text-align:center;margin-top:.6rem;font-weight:600;}
+  .pilot{border:1px solid var(--line);border-radius:12px;padding:1rem 1.2rem;margin-bottom:1rem;}
+  .pilot h4{font-size:.95rem;font-weight:700;margin-bottom:.7rem;}
+  .pilot .row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;}
+  @media(max-width:600px){.pilot .row{grid-template-columns:1fr;}}
+  .pilot label{display:block;font-size:.75rem;color:var(--muted);margin-bottom:.2rem;font-weight:600;}
+  .pilot input{width:100%;border:1px solid var(--line);border-radius:8px;padding:.5rem .6rem;font-family:inherit;font-size:.85rem;}
+  @media print{
+    .progress,.actions,.intro,.badges,#form,.pilot input{display:none!important;}
+    body{background:#fff;}
+    .note{page-break-inside:avoid;}
+    #result{display:block!important;}
+    .pilot input{border:none;padding:0;font-weight:700;color:var(--ink);display:inline!important;}
+    .pilot label{display:inline;margin-right:.4rem;}
+    .pilot .row{grid-template-columns:1fr 1fr;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">Observatorio de la Gestion Tecnologica de la Microempresa</div>
+    <h1>Autoevaluacion IGTM</h1>
+    <p>Indice de Gestion Tecnologica de la Microempresa. 40 preguntas, unos 10 minutos. Resultado automatico con tu nivel de madurez, tu perfil por dimension y recomendaciones priorizadas.</p>
+    <div class="badges"><span class="badge">40 preguntas</span><span class="badge">10 dimensiones</span><span class="badge">Basado en MGTM v1.0</span><span class="badge">Sin registro</span></div>
+  </header>
+
+  <div id="form">
+    <div class="progress"><div class="bar"><i id="pbar"></i></div><div class="lbl" id="plbl">0 de 40 respondidas</div></div>
+    <div class="intro">Responde segun como esta HOY tu empresa, sin idealizar. Escala: <b>No</b> (no existe) &middot; <b>A medias</b> (informal) &middot; <b>Definido</b> (sistematico) &middot; <b>Medido</b> (con evidencia) &middot; <b>Automatizado</b>. Nada se envia a ningun servidor: el calculo ocurre en tu navegador.</div>
+    <div id="questions"></div>
+    <div class="actions">
+      <button class="btn btn-primary" id="calc">Ver mi resultado</button>
+      <button class="btn btn-outline" id="reset1">Reiniciar</button>
+    </div>
+    <div class="warnmsg" id="warnmsg">Faltan preguntas por responder. Puedes calcular igualmente, pero el resultado sera menos fiable.</div>
+  </div>
+
+  <div id="result">
+    <div class="score-hero">
+      <div class="igtm-num" id="igtmNum">--</div>
+      <div class="igtm-side">
+        <span class="igtm-band" id="igtmBand">--</span>
+        <p id="igtmDesc"></p>
+        <p style="margin-top:.4rem;font-size:.78rem;">IGTM sobre 100. Nivel medio de madurez: <b id="mavg"></b> / 5.</p>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h4>Perfil por dimension</h4><canvas id="radar" width="380" height="340"></canvas></div>
+      <div class="card"><h4>Puntuacion por dimension (1-5)</h4><div id="bars"></div></div>
+    </div>
+    <div class="recs"><h4>Tus 3 prioridades</h4><div id="recList"></div></div>
+    <div class="pilot">
+      <h4>Datos del piloto (opcional, para el informe)</h4>
+      <div class="row">
+        <div><label>Referencia / empresa (o anonimo)</label><input id="pf_ref" placeholder="Ej: Gestoria, 4 empl., Alicante"></div>
+        <div><label>Sector</label><input id="pf_sector" placeholder="Ej: gestoria"></div>
+        <div><label>Numero de empleados</label><input id="pf_empl" placeholder="Ej: 4"></div>
+        <div><label>Numero de equipos</label><input id="pf_equip" placeholder="Ej: 6"></div>
+      </div>
+    </div>
+    <div class="pilot">
+      <h4>Valoracion del informe (preguntar al final)</h4>
+      <div class="row">
+        <div><label>De 0 a 10, que nota le pones a este informe por UTILIDAD</label><input id="pf_util" placeholder="Ej: 8"></div>
+        <div><label>Que parte te ha resultado mas util</label><input id="pf_utilq" placeholder="Ej: ver que no tenia copias"></div>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-primary" id="pdf">Guardar como PDF</button>
+      <button class="btn btn-outline" id="json">Descargar JSON</button>
+      <button class="btn btn-outline" id="reset2">Volver a empezar</button>
+    </div>
+    <div class="note">Este resultado es una autoevaluacion orientativa basada en el modelo MGTM v1.0. Con tu consentimiento, un resultado anonimizado puede sumarse al Observatorio para construir la primera foto nacional de la gestion tecnologica de la microempresa. Nunca se publica ningun dato que permita identificar a una empresa.</div>
+  </div>
+
+  <footer>Observatorio de la Gestion Tecnologica de la Microempresa &middot; Modelo MGTM v1.0 &middot; Project SAU &copy; 2026</footer>
+</div>
+
+<script>
+const SCALE=[["No",1],["A medias",2],["Definido",3],["Medido",4],["Automatizado",5]];
+const DIMS=[
+ {k:"Inventario",rec:"Empieza por una lista unica de equipos, software y servicios, con fecha. Sin inventario no se puede gestionar nada mas.",
+  q:["Sabes exactamente cuantos equipos y dispositivos hay conectados.","Tienes inventariado el software y los servicios en uso.","El inventario esta actualizado (dias, no meses).","El descubrimiento de activos es automatico."]},
+ {k:"Documentacion",rec:"Centraliza donde esta cada cosa, como se accede y los contactos clave, para que no dependa de una sola persona.",
+  q:["La informacion tecnica clave esta escrita, no solo en la cabeza de alguien.","Existe un sitio unico donde encontrar la documentacion.","La documentacion de sistemas criticos esta al dia.","La documentacion esta ligada a los activos y con control de version."]},
+ {k:"Copias",rec:"Asegura una copia de los datos criticos y, sobre todo, PRUEBA una restauracion. Una copia sin probar no es una copia.",
+  q:["Se hacen copias de seguridad de los datos criticos.","Las copias siguen una pauta definida (no cuando alguien se acuerda).","Se ha probado restaurar una copia con exito.","Las copias son automaticas, cifradas y monitorizadas."]},
+ {k:"Identidades",rec:"Cuenta por persona y MFA en lo critico. Elimina contrasenas compartidas cuanto antes.",
+  q:["Cada persona tiene su propia cuenta (no claves compartidas).","Los accesos se dan por rol y minimo privilegio.","Hay MFA activado en los accesos criticos.","La gestion de identidades esta centralizada y se revisa."]},
+ {k:"Licencias",rec:"Monta un registro de licencias con fechas de renovacion para no incumplir ni pagar de mas.",
+  q:["Sabes que licencias de software pagas y para que.","Hay un registro de licencias con sus caducidades.","Recibes avisos antes de que caduquen.","El ciclo de vida de licencias esta automatizado."]},
+ {k:"Seguridad",rec:"Proteccion activa y gestionada en TODOS los equipos; idealmente con deteccion y respuesta (EDR).",
+  q:["Todos los equipos tienen proteccion activa y actualizada.","Tienes vision central del estado de proteccion.","Hay deteccion y respuesta ante amenazas (EDR).","La respuesta a amenazas esta automatizada."]},
+ {k:"Monitorizacion",rec:"Pasa de reaccionar cuando algo se rompe a vigilar disponibilidad y eventos con alertas.",
+  q:["Te enteras de los problemas antes de que te los diga el cliente.","Se vigilan disponibilidad y eventos de seguridad.","Hay alertas con umbrales y quedan registradas.","La monitorizacion es continua y con panel."]},
+ {k:"Automatizacion",rec:"Identifica 2-3 tareas repetitivas y automatizalas con registro, para liberar tiempo.",
+  q:["Las tareas repetitivas no se hacen todas a mano.","Hay tareas rutinarias definidas y estandarizadas.","La automatizacion deja registro y es reversible.","Buena parte de la operacion esta automatizada y gobernada."]},
+ {k:"Continuidad",rec:"Responde por escrito: quien sabe las claves, donde esta la documentacion, como se recupera lo critico si falta el informatico.",
+  q:["Sabrias seguir operando si el informatico desaparece manana.","Existe un plan basico de que hacer ante un incidente grave.","El plan tiene roles, contactos y se ha probado.","La continuidad se ensaya periodicamente."]},
+ {k:"Gobierno IT",rec:"Nombra un responsable y haz una revision periodica minima con acta. Menos improvisacion, mas proceso.",
+  q:["Hay alguien claramente responsable de la tecnologia.","Existen procesos minimos definidos, no todo improvisado.","Se hacen revisiones periodicas con evidencia.","Hay mejora continua con un cuadro de mando."]}
+];
+// 10 dimensiones del MGTM v1.0 (x4 preguntas = 40)
+
+const NAMES={Inventario:"Inventario",Documentacion:"Documentacion",Copias:"Copias",Identidades:"Identidades",Licencias:"Licencias",Seguridad:"Seguridad",Monitorizacion:"Monitorizacion",Automatizacion:"Automatizacion",Continuidad:"Continuidad","Gobierno IT":"Gobierno IT"};
+const TOTAL=DIMS.length*4;
+const answers={};
+const qc=document.getElementById('questions');
+DIMS.forEach((d,di)=>{
+  const box=document.createElement('div');box.className='dim';
+  box.innerHTML=`<h3><span class="n">${di+1}</span>${NAMES[d.k]||d.k}</h3>`;
+  d.q.forEach((qt,qi)=>{
+    const id=`d${di}q${qi}`;
+    const q=document.createElement('div');q.className='q';
+    let opts=SCALE.map(([lab,val])=>`<label data-id="${id}" data-val="${val}"><input type="radio" name="${id}" value="${val}"><span>${lab}</span></label>`).join('');
+    q.innerHTML=`<div class="txt">${qt}</div><div class="opts">${opts}</div>`;
+    box.appendChild(q);
+  });
+  qc.appendChild(box);
+});
+document.querySelectorAll('.opts label').forEach(l=>{
+  l.addEventListener('click',()=>{
+    const id=l.dataset.id;
+    document.querySelectorAll(`label[data-id="${id}"]`).forEach(x=>x.classList.remove('sel'));
+    l.classList.add('sel');l.querySelector('input').checked=true;
+    answers[id]=+l.dataset.val;updateProgress();
+  });
+});
+function updateProgress(){
+  const n=Object.keys(answers).length;
+  document.getElementById('pbar').style.width=(n/TOTAL*100)+'%';
+  document.getElementById('plbl').textContent=`${n} de ${TOTAL} respondidas`;
+}
+const BANDS=[[0,20,"Critico","#d24b4b","Riesgos basicos sin cubrir. Prioriza copias, seguridad e identidades."],
+ [21,40,"Inicial","#e0714b","Practicas sueltas y sin sistema. Hay que definir lo minimo en varias dimensiones."],
+ [41,60,"En desarrollo","#e0a52b","Base definida en varias dimensiones. Toca sistematizar y dejar evidencia."],
+ [61,80,"Gestionado","#4b93d2","Practicas sistematicas y medibles. Vas por buen camino."],
+ [81,100,"Avanzado","#2e9e5b","Automatizado y en mejora continua. Referencia para otras microempresas."]];
+function bandOf(v){return BANDS.find(b=>v>=b[0]&&v<=b[1])||BANDS[0];}
+
+function calc(){
+  const dimScores=DIMS.map((d,di)=>{
+    let s=0,c=0;
+    for(let qi=0;qi<4;qi++){const v=answers[`d${di}q${qi}`];if(v){s+=v;c++;}}
+    return c?s/c:1;
+  });
+  const mavg=dimScores.reduce((a,b)=>a+b,0)/dimScores.length;
+  const igtm=Math.round((mavg-1)/4*100);
+  const band=bandOf(igtm);
+  window._last={igtm:igtm,mavg:+mavg.toFixed(2),banda:band[2],dimensiones:DIMS.map((d,i)=>({dimension:NAMES[d.k]||d.k,puntuacion:+dimScores[i].toFixed(2)}))};
+  document.getElementById('form').style.display='none';
+  document.getElementById('result').style.display='block';
+  document.getElementById('igtmNum').textContent=igtm;
+  document.getElementById('igtmNum').style.color=band[3];
+  const b=document.getElementById('igtmBand');b.textContent=band[2];b.style.background=band[3];
+  document.getElementById('igtmDesc').textContent=band[4];
+  document.getElementById('mavg').textContent=mavg.toFixed(1);
+  // bars
+  const barsEl=document.getElementById('bars');barsEl.innerHTML='';
+  DIMS.forEach((d,di)=>{
+    const v=dimScores[di];const pct=(v/5*100);
+    const col=v<2.5?'#d24b4b':v<3.5?'#e0a52b':'#2e9e5b';
+    barsEl.innerHTML+=`<div class="dimrow"><span class="nm">${NAMES[d.k]||d.k}</span><span class="track"><i style="width:${pct}%;background:${col}"></i></span><span class="v">${v.toFixed(1)}</span></div>`;
+  });
+  drawRadar(dimScores);
+  // recs: 3 lowest dims
+  const order=dimScores.map((v,i)=>[v,i]).sort((a,b)=>a[0]-b[0]).slice(0,3);
+  const rl=document.getElementById('recList');rl.innerHTML='';
+  order.forEach(([v,i])=>{rl.innerHTML+=`<div class="rec"><b>${NAMES[DIMS[i].k]||DIMS[i].k} (${v.toFixed(1)}/5):</b> ${DIMS[i].rec}</div>`;});
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function drawRadar(scores){
+  const c=document.getElementById('radar');const ctx=c.getContext('2d');
+  const W=c.width,H=c.height,cx=W/2,cy=H/2+6,R=Math.min(W,H)/2-46;const N=scores.length;
+  ctx.clearRect(0,0,W,H);
+  // grid rings
+  for(let r=1;r<=5;r++){
+    ctx.beginPath();
+    for(let i=0;i<=N;i++){const a=-Math.PI/2+i/N*2*Math.PI;const rr=R*r/5;const x=cx+rr*Math.cos(a),y=cy+rr*Math.sin(a);i?ctx.lineTo(x,y):ctx.moveTo(x,y);}
+    ctx.strokeStyle=r===5?'#c7d2e0':'#e8edf4';ctx.lineWidth=1;ctx.stroke();
+  }
+  // axes + labels
+  ctx.fillStyle='#55627a';ctx.font='9px Inter, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+  for(let i=0;i<N;i++){const a=-Math.PI/2+i/N*2*Math.PI;const x=cx+R*Math.cos(a),y=cy+R*Math.sin(a);
+    ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(x,y);ctx.strokeStyle='#eef2f7';ctx.stroke();
+    const lx=cx+(R+22)*Math.cos(a),ly=cy+(R+16)*Math.sin(a);
+    let nm=(NAMES[DIMS[i].k]||DIMS[i].k).replace('/RGPD','');ctx.fillText(nm,lx,ly);}
+  // polygon
+  ctx.beginPath();
+  for(let i=0;i<=N;i++){const idx=i%N;const a=-Math.PI/2+idx/N*2*Math.PI;const rr=R*scores[idx]/5;const x=cx+rr*Math.cos(a),y=cy+rr*Math.sin(a);i?ctx.lineTo(x,y):ctx.moveTo(x,y);}
+  ctx.fillStyle='rgba(21,101,192,.18)';ctx.strokeStyle='#1565c0';ctx.lineWidth=2;ctx.fill();ctx.stroke();
+  for(let i=0;i<N;i++){const a=-Math.PI/2+i/N*2*Math.PI;const rr=R*scores[i]/5;const x=cx+rr*Math.cos(a),y=cy+rr*Math.sin(a);ctx.beginPath();ctx.arc(x,y,3,0,7);ctx.fillStyle='#1565c0';ctx.fill();}
+}
+document.getElementById('calc').addEventListener('click',()=>{
+  if(Object.keys(answers).length<TOTAL){document.getElementById('warnmsg').style.display='block';}
+  calc();
+});
+function reset(){for(const k in answers)delete answers[k];document.querySelectorAll('.opts label').forEach(x=>x.classList.remove('sel'));document.querySelectorAll('.opts input').forEach(x=>x.checked=false);document.getElementById('result').style.display='none';document.getElementById('form').style.display='block';document.getElementById('warnmsg').style.display='none';updateProgress();window.scrollTo({top:0,behavior:'smooth'});}
+document.getElementById('reset1').addEventListener('click',reset);
+document.getElementById('reset2').addEventListener('click',reset);
+document.getElementById('pdf').addEventListener('click',()=>window.print());
+document.getElementById('json').addEventListener('click',()=>{
+  if(!window._last)return;
+  const rec={
+    modelo:"MGTM v1.0",instrumento:"IGTM",
+    fecha:new Date().toISOString().slice(0,10),
+    piloto:{
+      referencia:document.getElementById('pf_ref').value||"",
+      sector:document.getElementById('pf_sector').value||"",
+      empleados:document.getElementById('pf_empl').value||"",
+      equipos:document.getElementById('pf_equip').value||""
+    },
+    valoracion:{
+      utilidad_0_10:document.getElementById('pf_util').value||"",
+      parte_mas_util:document.getElementById('pf_utilq').value||""
+    },
+    resultado:window._last
+  };
+  const blob=new Blob([JSON.stringify(rec,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob);const a=document.createElement('a');
+  const ref=(rec.piloto.referencia||"igtm").replace(/[^a-z0-9]+/gi,'-').toLowerCase();
+  a.href=url;a.download=`igtm-${ref}-${rec.fecha}.json`;a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+updateProgress();
+</script>
+</body>
+</html>
