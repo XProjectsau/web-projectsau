@@ -1,7 +1,7 @@
 /* Nav + footer compartidos. Se definen UNA vez; cada pagina inserta placeholders
    <div id="site-nav"></div> y <div id="site-footer"></div>. */
 (function(){
-  var LOGO='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#64b5f6"/><stop offset="100%" stop-color="#1e88e5"/></linearGradient></defs><rect x="4" y="4" width="56" height="56" rx="14" fill="url(#lg)"/><path d="M22 18 L14 32 L22 46" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M42 18 L50 32 L42 46" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><line x1="32" y1="22" x2="32" y2="42" stroke="#bbdefb" stroke-width="3.5" stroke-linecap="round"/><circle cx="32" cy="32" r="2.5" fill="#fff"/></svg>';
+  var LOGO='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-label="Project SAU"><defs><linearGradient id="ps" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient></defs><rect x="4" y="4" width="56" height="56" rx="17" fill="url(#ps)"/><text x="32" y="33" text-anchor="middle" dominant-baseline="central" font-family="Inter, sans-serif" font-size="25" font-weight="800" letter-spacing="-1.5" fill="#ffffff">PS</text></svg>';
   var LINKS=[
     ['/#casos','Casos'],
     ['/mgtm.html','MGTM'],
