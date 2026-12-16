@@ -3,550 +3,2117 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Project SAU | Estudio de software a medida</title>
+
+  <title>Project SAU | Portfolio de desarrollo de software</title>
+
+  <meta name="description"
+    content="Project SAU es un estudio de desarrollo de software especializado en ciberseguridad, gestión empresarial y aplicaciones a medida. Descubre nuestros productos.">
+
+  <meta name="theme-color" content="#faf9f5">
+
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <meta name="description" content="Project SAU — Estudio de software a medida. Un ecosistema modular: agente de seguridad, panel SOC multi-cliente, panel de RRHH y servicios digitales a medida para pymes. De la idea al despliegue.">
-  <meta name="theme-color" content="#f6f6f3">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
   <style>
+
+    /* ==========================================
+       CONFIGURACIÓN GENERAL
+    ========================================== */
+
     :root {
-      --bg: #f6f6f3;
-      --bg-alt: #efefe9;
-      --surface: #ffffff;
-      --ink: #101a2b;
-      --text: #4b5666;
-      --muted: #8a94a3;
-      --accent: #2563eb;
-      --accent-dark: #1d4ed8;
-      --accent-soft: rgba(37,99,235,0.08);
-      --border: #e6e8ee;
-      --ok: #16a34a;
-      --shadow: 0 1px 2px rgba(16,26,43,0.04), 0 12px 32px rgba(16,26,43,0.06);
+      --background: #faf9f5;
+      --text: #191917;
+      --secondary: #686862;
+      --border: #deddd6;
+      --accent: #ef5128;
+      --white: #ffffff;
     }
 
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg);
+      background: var(--background);
       color: var(--text);
-      line-height: 1.6;
-      overflow-x: hidden;
+      font-family: 'Inter', Arial, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
 
-    .bg-decor { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-    .bg-decor::before, .bg-decor::after { content: ''; position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.5; }
-    .bg-decor::before { width: 520px; height: 520px; top: -160px; right: -120px; background: radial-gradient(circle, rgba(37,99,235,0.16), transparent 70%); }
-    .bg-decor::after { width: 460px; height: 460px; bottom: -180px; left: -140px; background: radial-gradient(circle, rgba(37,99,235,0.10), transparent 70%); }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
-    /* ======= HERO ======= */
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .container {
+      width: min(91%, 1320px);
+      margin: auto;
+    }
+
+    /* ==========================================
+       CABECERA
+    ========================================== */
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 26px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 21px;
+      font-weight: 750;
+      letter-spacing: -1px;
+    }
+
+    .logo-icon {
+      color: var(--accent);
+      font-size: 32px;
+      line-height: 1;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    nav a {
+      transition: opacity .25s ease;
+    }
+
+    nav a:hover {
+      opacity: .6;
+    }
+
+    .contact-button {
+      background: var(--text);
+      color: white;
+      padding: 12px 22px;
+      border-radius: 50px;
+    }
+
+    /* ==========================================
+       PRESENTACIÓN
+    ========================================== */
+
     .hero {
-      position: relative; z-index: 10; width: 100%; min-height: 100vh;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      text-align: center; padding: 6rem 2rem 4rem;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 35px;
+      padding: 75px 0 85px;
     }
-    .brand { opacity: 0; transform: translateY(20px); animation: fadeUp 1s ease forwards 0.2s; }
-    .brand-name { font-size: clamp(2.6rem, 7vw, 5rem); font-weight: 800; color: var(--ink); letter-spacing: -2px; line-height: 1.05; }
-    .brand-name .dot { color: var(--accent); }
-    .brand-sub { font-size: clamp(0.72rem, 1.3vw, 0.95rem); font-weight: 600; color: var(--accent); letter-spacing: 3px; text-transform: uppercase; margin-top: 18px; }
-    .hero-tagline { max-width: 580px; margin: 22px auto 0; font-size: 1.02rem; color: var(--text); }
-    .hero-buttons { margin-top: 40px; display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; opacity: 0; transform: translateY(15px); animation: fadeUp 1s ease forwards 0.6s; }
-    .scroll-hint { margin-top: 56px; opacity: 0; animation: fadeUp 1s ease forwards 1.2s; }
-    .scroll-hint svg { width: 22px; height: 22px; stroke: var(--muted); stroke-width: 1.5; fill: none; animation: bounce 2s ease-in-out infinite; }
 
-    /* ======= CONTENT ======= */
-    .content { position: relative; z-index: 10; }
-    .section-alt { background: var(--bg-alt); border-top: 1px solid var(--border); }
-    .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
-
-    /* ======= NAVBAR ======= */
-    nav { position: fixed; top: 0; left: 0; right: 0; padding: 1rem 2rem; z-index: 100; transition: all 0.35s ease; background: transparent; }
-    nav.scrolled { background: rgba(246,246,243,0.85); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); padding: 0.6rem 2rem; }
-    .nav-content { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
-    .nav-logo { display: flex; align-items: center; gap: 0.55rem; font-size: 0.95rem; font-weight: 800; color: var(--ink); text-decoration: none; letter-spacing: -0.3px; }
-    .nav-logo svg { width: 30px; height: 30px; }
-    .nav-links { display: flex; gap: 2.2rem; list-style: none; }
-    .nav-links a { text-decoration: none; color: var(--text); font-size: 0.85rem; font-weight: 500; transition: color 0.25s ease; }
-    .nav-links a:hover { color: var(--accent); }
-    .nav-cta { padding: 0.5rem 1.3rem; background: var(--accent); border: 1px solid var(--accent); color: #fff; text-decoration: none; border-radius: 9px; font-weight: 600; font-size: 0.82rem; transition: all 0.25s ease; }
-    .nav-cta:hover { background: var(--accent-dark); border-color: var(--accent-dark); transform: translateY(-1px); }
-
-    /* ======= SHARED ======= */
-    section { padding: 6rem 2rem; }
-    .section-header { text-align: center; margin-bottom: 3.5rem; }
-    .section-header h2 { font-size: 2.3rem; font-weight: 800; color: var(--ink); letter-spacing: -1px; margin-bottom: 0.8rem; }
-    .section-header .subtitle { font-size: 0.78rem; color: var(--accent); font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 0.9rem; }
-    .section-header p { font-size: 0.98rem; color: var(--text); max-width: 620px; margin: 0 auto; line-height: 1.7; }
-
-    /* ======= BUTTONS ======= */
-    .btn { display: inline-block; padding: 13px 32px; border: none; border-radius: 10px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all 0.25s ease; text-decoration: none; letter-spacing: 0.2px; }
-    .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 8px 20px rgba(37,99,235,0.18); }
-    .btn-primary:hover { background: var(--accent-dark); transform: translateY(-2px); box-shadow: 0 12px 26px rgba(37,99,235,0.24); }
-    .btn-outline { background: var(--surface); border: 1px solid var(--border); color: var(--ink); }
-    .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
-
-    /* ======= INTRO STRIP ======= */
-    .intro-strip { padding: 4rem 2rem; }
-    .intro-items { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; max-width: 1100px; margin: 0 auto; }
-    .intro-item { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; text-align: center; transition: all 0.25s ease; box-shadow: var(--shadow); }
-    .intro-item:hover { transform: translateY(-3px); border-color: rgba(37,99,235,0.25); }
-    .intro-item h3 { font-size: 1.35rem; font-weight: 800; color: var(--accent); margin-bottom: 0.4rem; }
-    .intro-item p { font-size: 0.85rem; color: var(--text); font-weight: 500; }
-
-    /* ======= CARDS ======= */
-    .card-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; max-width: 1100px; margin: 0 auto; }
-    .glass-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 2.1rem; transition: all 0.3s ease; position: relative; box-shadow: var(--shadow); }
-    .glass-card:hover { border-color: rgba(37,99,235,0.28); transform: translateY(-4px); box-shadow: 0 18px 44px rgba(16,26,43,0.10); }
-    .glass-card .card-icon { width: 48px; height: 48px; background: var(--accent-soft); border: 1px solid rgba(37,99,235,0.18); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.2rem; }
-    .glass-card .card-icon svg { width: 24px; height: 24px; stroke: var(--accent); stroke-width: 1.6; fill: none; }
-    .glass-card h3 { font-size: 1.15rem; font-weight: 700; color: var(--ink); margin-bottom: 0.6rem; }
-    .glass-card p { font-size: 0.88rem; color: var(--text); line-height: 1.7; }
-
-    /* ======= PROJECT CARDS ======= */
-    .proj-meta { font-size: 0.66rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 0.7rem; display: inline-block; }
-    .proj-status { float: right; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: var(--ok); background: rgba(22,163,74,0.08); border: 1px solid rgba(22,163,74,0.25); border-radius: 20px; padding: 0.22rem 0.7rem; }
-    .proj-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 1.1rem; }
-    .proj-result { margin-top: 1.1rem; padding-top: 0.9rem; border-top: 1px solid var(--border); font-size: 0.8rem; color: var(--muted); }
-    .badge-tag { padding: 0.32rem 0.75rem; background: var(--accent-soft); border: 1px solid rgba(37,99,235,0.18); border-radius: 7px; font-size: 0.66rem; font-weight: 700; color: var(--accent); letter-spacing: 0.3px; }
-
-    /* ======= ECOSISTEMA ======= */
-    .eco { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1.55fr 1fr; gap: 1.6rem; align-items: stretch; }
-    .eco-col-title { font-size: 0.72rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin-bottom: 0.9rem; }
-    .eco-channel { border: 1.5px dashed rgba(37,99,235,0.4); border-radius: 20px; padding: 1.7rem 1.3rem 1.3rem; position: relative; background: rgba(37,99,235,0.03); }
-    .eco-channel-tag { position: absolute; top: -12px; left: 20px; background: var(--bg-alt); padding: 0.1rem 0.7rem; font-size: 0.64rem; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase; color: var(--accent); border-radius: 20px; }
-    .eco-mods { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
-    .eco-box { background: var(--surface); border: 1px solid var(--border); border-radius: 13px; padding: 1.15rem; box-shadow: var(--shadow); }
-    .eco-box h4 { font-size: 0.98rem; color: var(--ink); font-weight: 700; margin-bottom: 0.3rem; }
-    .eco-box p { font-size: 0.78rem; color: var(--text); line-height: 1.55; }
-    .eco-chip { display: inline-block; margin-top: 0.6rem; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.3px; color: var(--accent); background: var(--accent-soft); border: 1px solid rgba(37,99,235,0.18); border-radius: 6px; padding: 0.2rem 0.5rem; }
-    .eco-connector { text-align: center; font-size: 0.68rem; font-weight: 600; color: var(--muted); letter-spacing: 0.3px; margin: 0.75rem 0; }
-    .eco-base { background: var(--ink); color: #fff; border-radius: 13px; padding: 1.3rem; }
-    .eco-base .k { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem; }
-    .eco-base h4 { color: #fff; font-size: 1.1rem; font-weight: 800; }
-    .eco-base .live { font-size: 0.58rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #86efac; background: rgba(134,239,172,0.12); border: 1px solid rgba(134,239,172,0.3); border-radius: 20px; padding: 0.2rem 0.6rem; }
-    .eco-base p { color: rgba(255,255,255,0.72); font-size: 0.8rem; line-height: 1.6; }
-    .eco-badges { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 0.85rem; }
-    .eco-badges span { font-size: 0.58rem; font-weight: 700; color: #cfe0ff; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); border-radius: 6px; padding: 0.2rem 0.5rem; letter-spacing: 0.3px; }
-    .eco-side { display: flex; flex-direction: column; }
-    .eco-side .eco-box { flex: 1; display: flex; flex-direction: column; justify-content: center; }
-    .eco-side .eco-box p { font-size: 0.82rem; line-height: 1.65; }
-
-    /* ======= PROCESS STEPS ======= */
-    .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6rem; max-width: 1100px; margin: 0 auto; }
-    .step-card { position: relative; padding: 2.8rem 1.6rem 1.8rem; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; text-align: center; transition: all 0.25s ease; box-shadow: var(--shadow); }
-    .step-number { position: absolute; top: -18px; left: 50%; transform: translateX(-50%); width: 40px; height: 40px; background: var(--accent); color: #fff; border-radius: 11px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.9rem; box-shadow: 0 8px 18px rgba(37,99,235,0.25); }
-    .step-card:hover { transform: translateY(-4px); border-color: rgba(37,99,235,0.25); }
-    .step-card h3 { font-size: 1rem; font-weight: 700; color: var(--ink); margin-bottom: 0.6rem; margin-top: 0.4rem; }
-    .step-card p { font-size: 0.84rem; color: var(--text); line-height: 1.7; }
-
-    /* ======= CTA ======= */
-    .cta-section { padding: 5.5rem 2rem; text-align: center; }
-    .cta-inner { max-width: 820px; margin: 0 auto; background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 3.5rem 2rem; box-shadow: var(--shadow); }
-    .cta-section h2 { font-size: 2.1rem; font-weight: 800; color: var(--ink); margin-bottom: 1rem; letter-spacing: -0.5px; }
-    .cta-section p { font-size: 0.98rem; color: var(--text); margin-bottom: 2rem; max-width: 560px; margin-left: auto; margin-right: auto; line-height: 1.8; }
-    .cta-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
-
-    /* ======= FOOTER ======= */
-    footer { background: var(--bg-alt); border-top: 1px solid var(--border); color: var(--text); padding: 3.5rem 2rem 1.5rem; position: relative; z-index: 10; }
-    .footer-content { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 2rem; margin-bottom: 2.5rem; }
-    .footer-brand h3 { font-size: 1rem; font-weight: 800; color: var(--ink); margin-bottom: 0.6rem; letter-spacing: -0.2px; }
-    .footer-brand p { font-size: 0.82rem; color: var(--muted); line-height: 1.7; }
-    .footer-column h4 { font-size: 0.8rem; font-weight: 700; color: var(--ink); margin-bottom: 1rem; }
-    .footer-column ul { list-style: none; }
-    .footer-column ul li { margin-bottom: 0.6rem; }
-    .footer-column a { color: var(--text); text-decoration: none; font-size: 0.82rem; transition: color 0.25s ease; font-weight: 500; }
-    .footer-column a:hover { color: var(--accent); }
-    .footer-bottom { max-width: 1100px; margin: 0 auto; padding-top: 1.5rem; border-top: 1px solid var(--border); text-align: center; font-size: 0.78rem; color: var(--muted); }
-    .footer-bottom a { color: var(--accent); text-decoration: none; }
-    .footer-bottom a:hover { color: var(--accent-dark); }
-
-    /* ======= REVEAL ======= */
-    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-
-    @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
-    @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(8px)} }
-
-    @media (max-width: 1024px) {
-      .nav-links { gap: 1.6rem; }
-      .intro-items { grid-template-columns: 1fr; }
-      .card-grid-3 { grid-template-columns: 1fr; }
-      .eco { grid-template-columns: 1fr; }
-      .steps-grid { grid-template-columns: repeat(2, 1fr); }
-      .footer-content { grid-template-columns: repeat(2, 1fr); }
+    h1 {
+      font-size: clamp(72px, 9.5vw, 142px);
+      font-weight: 700;
+      letter-spacing: -.085em;
+      line-height: .95;
+      white-space: nowrap;
     }
-    @media (max-width: 768px) {
-      nav { padding: 0.7rem 1rem; }
-      .nav-links { display: none; }
-      section { padding: 4rem 1.5rem; }
-      .section-header h2 { font-size: 1.7rem; }
-      .eco-mods { grid-template-columns: 1fr; }
-      .steps-grid { grid-template-columns: 1fr; }
-      .cta-section h2 { font-size: 1.7rem; }
-      .cta-buttons { flex-direction: column; align-items: center; }
-      .btn { width: 100%; max-width: 300px; text-align: center; }
-      .footer-content { grid-template-columns: 1fr; }
-      .hero-buttons { flex-direction: column; align-items: center; }
-      .hero-buttons .btn { width: 240px; }
+
+    .hero-dot {
+      color: var(--accent);
     }
+
+    .hero-description {
+      max-width: 350px;
+      font-size: 19px;
+      font-weight: 400;
+      line-height: 1.55;
+      letter-spacing: -.55px;
+    }
+
+    /* ==========================================
+       SELECTOR DE PORTFOLIO
+    ========================================== */
+
+    .portfolio-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+    }
+
+    .portfolio-heading h2 {
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -.5px;
+    }
+
+    .portfolio-heading sup {
+      color: var(--accent);
+      font-size: 11px;
+      margin-left: 4px;
+    }
+
+    .view-selector {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .view-selector button {
+      background: transparent;
+      border: none;
+      color: var(--secondary);
+      font-size: 14px;
+      padding: 5px;
+    }
+
+    .view-selector button.active {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .separator {
+      color: #b6b5ad;
+    }
+
+    /* ==========================================
+       GALERÍA DE PRODUCTOS
+    ========================================== */
+
+    .portfolio {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 48px 25px;
+      align-items: start;
+    }
+
+    .project {
+      min-width: 0;
+    }
+
+    .project summary {
+      list-style: none;
+      cursor: pointer;
+    }
+
+    .project summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .project-visual {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      aspect-ratio: 1.55;
+      overflow: hidden;
+      container-type: inline-size;
+    }
+
+    .project-visual > .mockup {
+      transition: transform .5s ease;
+    }
+
+    .project summary:hover .mockup {
+      transform: scale(1.035);
+    }
+
+    .project-number {
+      position: absolute;
+      bottom: 13px;
+      left: 16px;
+      font-family: monospace;
+      font-size: 11px;
+      font-weight: 500;
+      color: #252525;
+      z-index: 3;
+    }
+
+    .project-info {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 17px;
+    }
+
+    .project-info h3 {
+      font-size: clamp(22px, 2vw, 32px);
+      letter-spacing: -.055em;
+      font-weight: 650;
+    }
+
+    .project-category {
+      margin-left: auto;
+      color: var(--secondary);
+      font-size: 13px;
+    }
+
+    .project-toggle {
+      font-size: 26px;
+      font-weight: 400;
+      line-height: 1;
+      transition: transform .3s ease;
+    }
+
+    .project[open] .project-toggle {
+      transform: rotate(45deg);
+    }
+
+    .project-content {
+      padding: 20px 0 5px;
+      animation: appear .3s ease;
+    }
+
+    .project-content p {
+      font-size: 16px;
+      line-height: 1.8;
+      color: #4b4b46;
+      margin-bottom: 20px;
+    }
+
+    .project-link {
+      display: inline-block;
+      font-size: 14px;
+      font-weight: 600;
+      border-bottom: 1px solid currentColor;
+      padding-bottom: 3px;
+      margin-right: 18px;
+      transition: color .25s ease;
+    }
+
+    .project-link:hover {
+      color: var(--accent);
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .tags span {
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      padding: 7px 13px;
+      font-size: 12px;
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(7px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ==========================================
+       PRODUCTO 01 · SENTRIASEC
+    ========================================== */
+
+    .sentria-background {
+      background: linear-gradient(
+        130deg,
+        #ab93f7,
+        #d9d0ff
+      );
+    }
+
+    .browser {
+      width: 84%;
+      background: white;
+      border-radius: 1.3cqw;
+      overflow: hidden;
+      box-shadow: 0 3cqw 6cqw #41228955;
+      transform: rotate(-4deg);
+    }
+
+    .project summary:hover .browser {
+      transform: rotate(-2deg) scale(1.035);
+    }
+
+    .browser-bar {
+      display: flex;
+      align-items: center;
+      gap: .7cqw;
+      padding: 1.3cqw 1.8cqw;
+      background: #f1f1f3;
+    }
+
+    .browser-bar span {
+      width: 1cqw;
+      height: 1cqw;
+      border-radius: 50%;
+      background: #c8c8cd;
+    }
+
+    .browser-bar span:first-child {
+      background: #ff6259;
+    }
+
+    .browser-bar span:nth-child(2) {
+      background: #ffbd44;
+    }
+
+    .browser-bar span:nth-child(3) {
+      background: #28c841;
+    }
+
+    .sentria-web {
+      background: radial-gradient(
+        ellipse at 80% 60%,
+        #ede8ff,
+        white 65%
+      );
+      padding: 2cqw 4cqw 5cqw;
+    }
+
+    .sentria-navigation {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 1.15cqw;
+    }
+
+    .sentria-navigation strong {
+      font-size: 2.3cqw;
+      font-weight: 800;
+      font-style: italic;
+      letter-spacing: -.15cqw;
+    }
+
+    .sentria-navigation div {
+      display: flex;
+      gap: 2cqw;
+    }
+
+    .sentria-navigation b {
+      background: #111;
+      color: white;
+      padding: .8cqw 1.3cqw;
+      border-radius: .4cqw;
+      font-weight: 500;
+    }
+
+    .sentria-hero {
+      text-align: center;
+      padding-top: 5cqw;
+    }
+
+    .sentria-hero small {
+      color: #7540df;
+      font-size: 1.2cqw;
+      font-weight: 700;
+      letter-spacing: .3cqw;
+    }
+
+    .sentria-hero h4 {
+      font-size: 4.1cqw;
+      font-weight: 800;
+      line-height: 1.06;
+      letter-spacing: -.25cqw;
+      margin: 1.8cqw 0;
+      color: #101015;
+    }
+
+    .sentria-hero h4 span {
+      color: #7441dc;
+    }
+
+    .sentria-hero p {
+      font-size: 1.45cqw;
+      line-height: 1.5;
+      color: #555565;
+      max-width: 46cqw;
+      margin: auto;
+    }
+
+    .sentria-actions {
+      display: flex;
+      justify-content: center;
+      gap: 1cqw;
+      margin-top: 2.5cqw;
+    }
+
+    .sentria-actions span {
+      padding: 1.3cqw 2cqw;
+      border-radius: .5cqw;
+      background: #7540df;
+      color: white;
+      font-size: 1.15cqw;
+      font-weight: 600;
+    }
+
+    .sentria-actions span:last-child {
+      background: white;
+      color: #222;
+      border: 1px solid #eee;
+    }
+
+    /* ==========================================
+       PANELES SOC Y RRHH
+    ========================================== */
+
+    .soc-background {
+      background: linear-gradient(
+        135deg,
+        #9fdcf3,
+        #5d96ef
+      );
+    }
+
+    .rrhh-background {
+      background: linear-gradient(
+        135deg,
+        #c6e7d2,
+        #90c6ad
+      );
+    }
+
+    .dashboard {
+      width: 92%;
+      background: #f4f7fc;
+      color: #10182f;
+      border-radius: 1cqw;
+      overflow: hidden;
+      box-shadow: 0 2cqw 5cqw #16396235;
+      font-family: Arial, sans-serif;
+      text-align: left;
+    }
+
+    .dashboard-header {
+      height: 4.8cqw;
+      display: flex;
+      align-items: center;
+      gap: 4cqw;
+      background: white;
+      border-bottom: 1px solid #e2e8f2;
+      padding: 0 1.8cqw;
+    }
+
+    .dashboard-header strong {
+      font-size: 1.9cqw;
+      letter-spacing: -.08cqw;
+    }
+
+    .dashboard-header b {
+      font-size: 1.35cqw;
+    }
+
+    .dashboard-avatar {
+      margin-left: auto;
+      background: #e1ebff;
+      color: #1654eb;
+      display: grid;
+      place-items: center;
+      width: 2.8cqw;
+      height: 2.8cqw;
+      border-radius: 50%;
+      font-size: 1cqw;
+      font-weight: 700;
+    }
+
+    .dashboard-body {
+      display: grid;
+      grid-template-columns: 17% 83%;
+      min-height: 45cqw;
+    }
+
+    .dashboard-sidebar {
+      background: white;
+      border-right: 1px solid #e2e8f2;
+      padding: 1.1cqw .65cqw;
+    }
+
+    .dashboard-sidebar small {
+      display: block;
+      color: #8492ad;
+      font-size: .85cqw;
+      font-weight: 700;
+      padding: .8cqw .6cqw;
+      letter-spacing: .04cqw;
+    }
+
+    .dashboard-sidebar div {
+      font-size: 1.06cqw;
+      color: #39445b;
+      padding: .68cqw .6cqw;
+      border-radius: .5cqw;
+      white-space: nowrap;
+    }
+
+    .dashboard-sidebar div::before {
+      content: '';
+      display: inline-block;
+      width: .5cqw;
+      height: .5cqw;
+      background: #8492ad;
+      border-radius: 50%;
+      margin-right: .55cqw;
+      vertical-align: middle;
+    }
+
+    .dashboard-sidebar div.selected {
+      background: #e1ebff;
+      color: #1654eb;
+      font-weight: 700;
+    }
+
+    .dashboard-sidebar div.selected::before {
+      background: #1654eb;
+    }
+
+    .dashboard-main {
+      min-width: 0;
+      padding: 1.8cqw;
+    }
+
+    .dashboard-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5cqw;
+    }
+
+    .dashboard-title h4 {
+      font-size: 2.3cqw;
+      letter-spacing: -.09cqw;
+    }
+
+    .refresh {
+      background: white;
+      border: 1px solid #e2e8f2;
+      border-radius: .5cqw;
+      padding: .6cqw 1cqw;
+      font-size: 1cqw;
+    }
+
+    .dashboard-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: .8cqw;
+      margin-bottom: 1.2cqw;
+    }
+
+    .dashboard-kpis.hr {
+      grid-template-columns: repeat(5, 1fr);
+    }
+
+    .dashboard-kpi {
+      background: white;
+      border: 1px solid #e2e8f2;
+      border-radius: .9cqw;
+      padding: 1.1cqw;
+      min-height: 7.3cqw;
+    }
+
+    .dashboard-kpi span {
+      display: block;
+      font-size: 1.02cqw;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .dashboard-kpi strong {
+      display: block;
+      margin-top: .9cqw;
+      font-size: 2.4cqw;
+      letter-spacing: -.1cqw;
+    }
+
+    .dashboard-kpis.hr .dashboard-kpi span {
+      font-size: .92cqw;
+    }
+
+    .dashboard-kpis.hr .dashboard-kpi strong {
+      font-size: 2cqw;
+    }
+
+    .warning {
+      color: #c76900;
+    }
+
+    .danger {
+      color: #c0263a;
+    }
+
+    .success {
+      color: #009681;
+    }
+
+    .dashboard-table {
+      background: white;
+      border: 1px solid #e2e8f2;
+      border-radius: .9cqw;
+      padding: 1.3cqw;
+    }
+
+    .dashboard-table h5 {
+      font-size: 1.5cqw;
+      letter-spacing: -.04cqw;
+      margin-bottom: 1.3cqw;
+    }
+
+    .dashboard-filters {
+      display: flex;
+      gap: 1.6cqw;
+      font-size: 1cqw;
+      color: #5a6981;
+      margin-bottom: 1.2cqw;
+    }
+
+    .dashboard-filters b {
+      color: #1654eb;
+    }
+
+    .dashboard-table table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 1cqw;
+    }
+
+    .dashboard-table th {
+      color: #5a6981;
+      font-weight: 600;
+    }
+
+    .dashboard-table td,
+    .dashboard-table th {
+      border-top: 1px solid #e2e8f2;
+      padding: .95cqw .3cqw;
+      white-space: nowrap;
+    }
+
+    .status {
+      padding: .38cqw .7cqw;
+      border-radius: 2cqw;
+      background: #e6f6ee;
+      color: #009681;
+      font-size: .92cqw;
+      font-weight: 600;
+    }
+
+    .status.pending {
+      background: #fdf3e2;
+      color: #c76900;
+    }
+
+    .dashboard-action {
+      color: #1654eb;
+      font-weight: 600;
+    }
+
+    /* ==========================================
+       PRODUCTO 04 · PUNTACANA VIP
+    ========================================== */
+
+    .barber-background {
+      background: repeating-linear-gradient(
+        120deg,
+        #f77542 0%,
+        #ffab74 24%,
+        #f77542 49%
+      );
+    }
+
+    .phone {
+      background: #1b1917;
+      color: #fff4df;
+      width: 44%;
+      border: 1cqw solid #080707;
+      border-radius: 6cqw;
+      padding: 4cqw 3cqw;
+      transform: translateY(6cqw) rotate(8deg);
+      box-shadow: 3cqw 4cqw 6cqw #712e1a77;
+      font-size: 2.1cqw;
+      height: 76cqw;
+    }
+
+    .project summary:hover .phone {
+      transform: translateY(4cqw) rotate(5deg);
+    }
+
+    .phone-status {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.8cqw;
+    }
+
+    .phone h4 {
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-size: 6cqw;
+      line-height: .95;
+      letter-spacing: -.35cqw;
+      margin: 5cqw 0;
+    }
+
+    .phone small {
+      display: block;
+      font-size: 1.8cqw;
+      margin-bottom: 3cqw;
+      letter-spacing: .15cqw;
+    }
+
+    .phone-service {
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid #554d44;
+      padding: 2cqw 0;
+    }
+
+    .phone-button {
+      display: block;
+      text-align: center;
+      padding: 2cqw;
+      background: #ffc486;
+      color: black;
+      border-radius: 5cqw;
+      margin-top: 3cqw;
+      font-weight: 600;
+    }
+
+    /* ==========================================
+       VISTA ÍNDICE
+    ========================================== */
+
+    .portfolio.list {
+      display: block;
+    }
+
+    .portfolio.list .project {
+      border-top: 1px solid var(--border);
+      padding: 22px 0;
+    }
+
+    .portfolio.list .project summary {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .portfolio.list .project-visual {
+      width: 17%;
+      flex-shrink: 0;
+    }
+
+    .portfolio.list .project-number {
+      display: none;
+    }
+
+    .portfolio.list .project-info {
+      flex: 1;
+      padding-top: 0;
+    }
+
+    .portfolio.list .project-content {
+      max-width: 850px;
+      margin-left: calc(17% + 30px);
+    }
+
+    /* ==========================================
+       EL ESTUDIO
+    ========================================== */
+
+    .studio {
+      margin-top: 85px;
+      padding: 65px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .studio h2 {
+      font-size: clamp(32px, 3.2vw, 48px);
+      font-weight: 650;
+      letter-spacing: -.065em;
+      margin-bottom: 27px;
+    }
+
+    .studio p {
+      width: 100%;
+      max-width: none;
+      font-size: clamp(18px, 1.65vw, 23px);
+      font-weight: 400;
+      line-height: 1.7;
+      letter-spacing: -.55px;
+      color: #353530;
+    }
+
+    .studio-contact {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 32px;
+      font-size: 18px;
+      font-weight: 500;
+      border-bottom: 1px solid var(--text);
+      padding-bottom: 5px;
+      transition: color .25s ease;
+    }
+
+    .studio-contact:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* ==========================================
+       PIE DE PÁGINA
+    ========================================== */
+
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 32px 0 45px;
+      font-size: 13px;
+      color: var(--secondary);
+    }
+
+    footer strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* ==========================================
+       VISOR AMPLIADO
+    ========================================== */
+
+    .zoom-button {
+      background: none;
+      border: none;
+      border-bottom: 1px solid currentColor;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      padding-bottom: 3px;
+    }
+
+    .zoom-button:hover {
+      color: var(--accent);
+    }
+
+    dialog {
+      margin: auto;
+      border: none;
+      border-radius: 16px;
+      width: min(95vw, 1450px);
+      max-height: 94vh;
+      overflow: auto;
+      background: #f4f7fc;
+    }
+
+    dialog::backdrop {
+      background: #101010c9;
+      backdrop-filter: blur(6px);
+    }
+
+    .modal-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 22px;
+      border-bottom: 1px solid #ddd;
+      font-size: 14px;
+    }
+
+    .modal-toolbar button {
+      border: none;
+      background: #191917;
+      color: white;
+      padding: 10px 18px;
+      border-radius: 30px;
+    }
+
+    .modal-content {
+      overflow: auto;
+    }
+
+    .modal-content .project-visual {
+      width: 100%;
+      min-width: 850px;
+      aspect-ratio: auto;
+      padding: 25px 0;
+      background: #e8edf5;
+    }
+
+    .modal-content .dashboard {
+      width: 96%;
+    }
+
+    .modal-content .project-number {
+      display: none;
+    }
+
+    /* ==========================================
+       DISEÑO RESPONSIVE
+    ========================================== */
+
+    @media (max-width: 950px) {
+
+      .hero {
+        display: block;
+        padding: 60px 0;
+      }
+
+      h1 {
+        font-size: 13.5vw;
+      }
+
+      .hero-description {
+        max-width: 540px;
+        margin-top: 26px;
+        font-size: 18px;
+      }
+
+      .project-category {
+        font-size: 11px;
+      }
+
+      .project-info h3 {
+        font-size: 23px;
+      }
+
+      .project-number {
+        font-size: 9px;
+        bottom: 8px;
+        left: 10px;
+      }
+    }
+
+    @media (max-width: 700px) {
+
+      header {
+        padding: 20px 0;
+      }
+
+      .logo {
+        font-size: 18px;
+        gap: 5px;
+      }
+
+      .logo-icon {
+        font-size: 25px;
+      }
+
+      nav {
+        gap: 16px;
+        font-size: 13px;
+      }
+
+      .contact-button {
+        padding: 10px 15px;
+      }
+
+      .hero {
+        padding: 48px 0 55px;
+      }
+
+      h1 {
+        font-size: 14.5vw;
+      }
+
+      .hero-description {
+        font-size: 17px;
+        line-height: 1.55;
+      }
+
+      .portfolio {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .portfolio-heading h2 {
+        font-size: 15px;
+      }
+
+      .view-selector {
+        gap: 4px;
+      }
+
+      .view-selector button {
+        font-size: 13px;
+      }
+
+      .project-info {
+        padding-top: 14px;
+        gap: 8px;
+      }
+
+      .project-info h3 {
+        font-size: 25px;
+      }
+
+      .project-category {
+        font-size: 12px;
+      }
+
+      .project-content p {
+        font-size: 15px;
+      }
+
+      .portfolio.list .project summary {
+        gap: 14px;
+      }
+
+      .portfolio.list .project-visual {
+        width: 25%;
+      }
+
+      .portfolio.list .project-category {
+        display: none;
+      }
+
+      .portfolio.list .project-info h3 {
+        font-size: 21px;
+      }
+
+      .portfolio.list .project-content {
+        margin-left: 0;
+      }
+
+      .studio {
+        margin-top: 55px;
+        padding: 45px 0;
+      }
+
+      .studio h2 {
+        margin-bottom: 20px;
+      }
+
+      .studio p {
+        font-size: 17px;
+        line-height: 1.75;
+        letter-spacing: -.3px;
+      }
+
+      .studio-contact {
+        font-size: 16px;
+      }
+
+      footer {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 28px 0 40px;
+      }
+
+      .footer-links {
+        gap: 16px;
+      }
+    }
+
+    @media (max-width: 370px) {
+
+      nav {
+        gap: 10px;
+      }
+
+      .logo {
+        font-size: 16px;
+      }
+
+      .project-category {
+        font-size: 10px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+
   </style>
 </head>
+
 <body>
 
-  <div class="bg-decor"></div>
+  <div class="container">
 
-  <!-- Navbar -->
-  <nav>
-    <div class="nav-content">
-      <a href="#" class="nav-logo">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-label="Project SAU">
-          <defs><linearGradient id="ps" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient></defs>
-          <rect x="4" y="4" width="56" height="56" rx="17" fill="url(#ps)"/>
-          <text x="32" y="33" text-anchor="middle" dominant-baseline="central" font-family="Inter, sans-serif" font-size="25" font-weight="800" letter-spacing="-1.5" fill="#ffffff">PS</text>
-        </svg>
+    <!-- CABECERA -->
+
+    <header>
+
+      <a href="#" class="logo">
+        <span class="logo-icon">✳</span>
         Project SAU
       </a>
-      <ul class="nav-links">
-        <li><a href="#estudio">Estudio</a></li>
-        <li><a href="#servicios">Servicios</a></li>
-        <li><a href="#ecosistema">Ecosistema</a></li>
-        <li><a href="#proyectos">Proyectos</a></li>
-        <li><a href="#observatorio">Observatorio</a></li>
-        <li><a href="#proceso">Proceso</a></li>
-      </ul>
-      <a href="#contacto" class="nav-cta">Hablemos</a>
-    </div>
-  </nav>
 
-  <!-- Hero -->
-  <section class="hero">
-    <div class="brand">
-      <div class="brand-name">Project SAU<span class="dot">.</span></div>
-      <div class="brand-sub">Estudio de software a medida</div>
-      <p class="hero-tagline">Un ecosistema modular de seguridad y gestión, más software a medida para pymes. Piezas que encajan: en un pack o por separado.</p>
-    </div>
-    <div class="hero-buttons">
-      <a href="#ecosistema" class="btn btn-primary">Ver el ecosistema</a>
-      <a href="#contacto" class="btn btn-outline">Contactar</a>
-    </div>
-    <div class="scroll-hint">
-      <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></svg>
-    </div>
-  </section>
+      <nav>
+        <a href="#estudio">Estudio</a>
 
-  <div class="content">
+        <a href="mailto:xprojectsau@gmail.com"
+          class="contact-button">
+          Contacto ↗
+        </a>
+      </nav>
 
-    <!-- Intro strip -->
-    <section class="intro-strip section-alt" id="estudio">
-      <div class="container">
-        <div class="section-header">
-          <div class="subtitle">Quiénes somos</div>
-          <h2>Convertimos ideas en producto real</h2>
-          <p>Project SAU es un estudio de software a medida. Diseñamos y construimos productos digitales de principio a fin. Producto propio, código propio y puesta en marcha real.</p>
-        </div>
-        <div class="intro-items">
-          <div class="intro-item reveal">
-            <h3>Modular</h3>
-            <p>Un núcleo común y piezas que encajan: en el pack o por separado</p>
-          </div>
-          <div class="intro-item reveal">
-            <h3>De la idea al deploy</h3>
-            <p>Diseño, desarrollo, despliegue y soporte, todo con nosotros</p>
-          </div>
-          <div class="intro-item reveal">
-            <h3>España + UE</h3>
-            <p>Con cumplimiento normativo europeo: ENS, RGPD, DORA, NIS2</p>
-          </div>
-        </div>
-      </div>
+    </header>
+
+    <!-- PRESENTACIÓN -->
+
+    <section class="hero">
+
+      <h1>
+        Project SAU<span class="hero-dot">.</span>
+      </h1>
+
+      <p class="hero-description">
+        Estudio de desarrollo de software en España.
+        Creamos productos propios y aplicaciones a medida
+        para empresas.
+      </p>
+
     </section>
 
-    <!-- Servicios -->
-    <section id="servicios">
-      <div class="container">
-        <div class="section-header">
-          <div class="subtitle">Qué hacemos</div>
-          <h2>Servicios</h2>
-          <p>Tres líneas donde construimos producto real. Cada una nace de una necesidad concreta y termina en algo que se usa en el día a día.</p>
+    <!-- SELECTOR DE PRODUCTOS -->
+
+    <section id="productos">
+
+      <div class="portfolio-heading">
+
+        <h2>Productos <sup>04</sup></h2>
+
+        <div class="view-selector">
+
+          <button
+            type="button"
+            id="galleryButton"
+            class="active"
+            aria-pressed="true">
+            ▦ Galería
+          </button>
+
+          <span class="separator">/</span>
+
+          <button
+            type="button"
+            id="listButton"
+            aria-pressed="false">
+            ☰ Índice
+          </button>
+
         </div>
-        <div class="card-grid-3">
-          <div class="glass-card reveal">
-            <div class="card-icon">
-              <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            </div>
-            <h3>Ciberseguridad y SOC</h3>
-            <p>Nuestro ecosistema propio: un agente endpoint con panel SOC multi-cliente y módulo de RRHH, distribuible en marca blanca. Es SentriaSec.</p>
-          </div>
-          <div class="glass-card reveal">
-            <div class="card-icon">
-              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
-            </div>
-            <h3>Paneles de gestión</h3>
-            <p>Cuadros de mando para operaciones, recursos humanos y control del negocio. Los datos de tu empresa, ordenados y accionables.</p>
-          </div>
-          <div class="glass-card reveal">
-            <div class="card-icon">
-              <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M2 9h20M6 18v2m12-2v2"/></svg>
-            </div>
-            <h3>Software a medida para pymes</h3>
-            <p>Aplicaciones web y SaaS para el día a día de un negocio: reservas, gestión de personal y recursos. Rápidas y listas para producción.</p>
-          </div>
-        </div>
+
       </div>
-    </section>
 
-    <!-- Ecosistema -->
-    <section class="section-alt" id="ecosistema">
-      <div class="container">
-        <div class="section-header">
-          <div class="subtitle">Cómo encaja todo</div>
-          <h2>Un ecosistema modular</h2>
-          <p>Un núcleo común y módulos que encajan entre sí. Se compran juntos como pack o por separado, según lo que necesite cada cliente.</p>
-        </div>
+      <main class="portfolio" id="portfolio">
 
-        <div class="eco reveal">
+        <!-- =====================================
+             01 · SENTRIASEC
+        ====================================== -->
 
-          <!-- Línea 1: SentriaSec -->
-          <div>
-            <div class="eco-col-title">Línea 1 · Ciberseguridad — SentriaSec</div>
-            <div class="eco-channel">
-              <span class="eco-channel-tag">Marca blanca · tu distribuidor lo revende con su marca</span>
-              <div class="eco-mods">
-                <div class="eco-box">
-                  <h4>Panel SOC</h4>
-                  <p>Para IT y MSP que dan soporte a varias empresas: ven y gestionan todos sus clientes desde un único panel.</p>
-                  <span class="eco-chip">Multi-cliente</span>
+        <details class="project" id="sentriasec">
+
+          <summary>
+
+            <div class="project-visual sentria-background">
+
+              <div class="browser mockup" aria-hidden="true">
+
+                <div class="browser-bar">
+                  <span></span>
+                  <span></span>
+                  <span></span>
                 </div>
-                <div class="eco-box">
-                  <h4>Panel RRHH</h4>
-                  <p>Gestión de personas: empleados, organigrama y control horario. Add-on del pack o suelto; funciona con el agente o sin él.</p>
-                  <span class="eco-chip">Add-on · con o sin agente</span>
+
+                <div class="sentria-web">
+
+                  <div class="sentria-navigation">
+
+                    <strong>SentriaSec.</strong>
+
+                    <div>
+                      <span>Plataforma</span>
+                      <span>Recursos</span>
+                      <span>Empresa</span>
+                    </div>
+
+                    <b>Solicitar demo</b>
+
+                  </div>
+
+                  <div class="sentria-hero">
+
+                    <small>ENDPOINT · PARA PYMES</small>
+
+                    <h4>
+                      Ciberseguridad endpoint<br>
+                      para PYMES.<br>
+                      <span>Impulsada por reglas.</span>
+                    </h4>
+
+                    <p>
+                      Una plataforma que detecta, prioriza y contiene
+                      amenazas en tiempo real para proteger los equipos
+                      de tu empresa.
+                    </p>
+
+                    <div class="sentria-actions">
+                      <span>Solicitar demo</span>
+                      <span>Conocer el producto</span>
+                    </div>
+
+                  </div>
+
                 </div>
+
               </div>
-              <div class="eco-connector">▲ se apoyan en el ▲</div>
-              <div class="eco-base">
-                <div class="k"><h4>El Agente</h4><span class="live">En producción</span></div>
-                <p>La base de todo. Corre en cada equipo: monitoriza, detecta y responde en tiempo real, y alimenta los paneles.</p>
-                <div class="eco-badges">
-                  <span>ISO 27001</span><span>ENS</span><span>RGPD</span><span>DORA</span><span>NIS2</span>
+
+              <span class="project-number">
+                01 / SentriaSec
+              </span>
+
+            </div>
+
+            <div class="project-info">
+
+              <h3>SentriaSec</h3>
+
+              <span class="project-category">
+                Ciberseguridad
+              </span>
+
+              <span class="project-toggle">+</span>
+
+            </div>
+
+          </summary>
+
+          <div class="project-content">
+
+            <p>
+              SentriaSec es una solución de ciberseguridad
+              desarrollada por Project SAU para proteger los
+              equipos informáticos de pequeñas y medianas empresas.
+              Mediante un agente instalado en cada dispositivo,
+              permite detectar actividad sospechosa, identificar
+              amenazas y centralizar la información de seguridad
+              desde una única plataforma.
+            </p>
+
+            <div class="tags">
+              <span>Ciberseguridad</span>
+              <span>Endpoint</span>
+              <span>Monitorización</span>
+              <span>Producto propio</span>
+            </div>
+
+            <a href="https://sentriasec.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="project-link">
+              Visitar SentriaSec ↗
+            </a>
+
+          </div>
+
+        </details>
+
+        <!-- =====================================
+             02 · PANEL SOC
+        ====================================== -->
+
+        <details class="project" id="panel-soc">
+
+          <summary>
+
+            <div class="project-visual soc-background"
+              id="soc-preview">
+
+              <div class="dashboard mockup" aria-hidden="true">
+
+                <div class="dashboard-header">
+
+                  <strong>SentriaSec</strong>
+                  <b>Panel técnico</b>
+
+                  <div class="dashboard-avatar">PS</div>
+
                 </div>
+
+                <div class="dashboard-body">
+
+                  <div class="dashboard-sidebar">
+
+                    <small>OPERACIONES</small>
+
+                    <div class="selected">Panel principal</div>
+                    <div>Organizaciones</div>
+                    <div>Alertas</div>
+                    <div>Vulnerabilidades</div>
+
+                    <small>GESTIÓN</small>
+
+                    <div>Licencias</div>
+                    <div>Tickets</div>
+                    <div>Informes</div>
+
+                    <small>ACCESO</small>
+
+                    <div>Mis delegaciones</div>
+                    <div>Técnicos</div>
+
+                  </div>
+
+                  <div class="dashboard-main">
+
+                    <div class="dashboard-title">
+                      <h4>Panel principal</h4>
+                      <span class="refresh">↻ Actualizar</span>
+                    </div>
+
+                    <div class="dashboard-kpis">
+
+                      <div class="dashboard-kpi">
+                        <span>Organizaciones</span>
+                        <strong>3</strong>
+                      </div>
+
+                      <div class="dashboard-kpi">
+                        <span>Equipos online</span>
+                        <strong>92 / 96</strong>
+                      </div>
+
+                      <div class="dashboard-kpi">
+                        <span>Alertas abiertas</span>
+                        <strong class="warning">4</strong>
+                      </div>
+
+                      <div class="dashboard-kpi">
+                        <span>Incidentes 24h</span>
+                        <strong class="danger">1</strong>
+                      </div>
+
+                      <div class="dashboard-kpi">
+                        <span>Vulnerabilidades</span>
+                        <strong>6</strong>
+                      </div>
+
+                      <div class="dashboard-kpi">
+                        <span>Score medio</span>
+                        <strong>91</strong>
+                      </div>
+
+                    </div>
+
+                    <div class="dashboard-table">
+
+                      <h5>Organizaciones monitorizadas</h5>
+
+                      <div class="dashboard-filters">
+                        <b>Todas</b>
+                        <span>Crítico</span>
+                        <span>Atención</span>
+                        <span>Estable</span>
+                      </div>
+
+                      <table>
+
+                        <thead>
+                          <tr>
+                            <th>Organización</th>
+                            <th>Estado</th>
+                            <th>Score</th>
+                            <th>Alertas</th>
+                            <th>Equipos</th>
+                            <th>Actividad</th>
+                            <th>Acciones</th>
+                          </tr>
+                        </thead>
+
+                        <tbody>
+
+                          <tr>
+                            <td>Estudio Norte</td>
+                            <td>
+                              <span class="status pending">
+                                Atención
+                              </span>
+                            </td>
+                            <td>81</td>
+                            <td>4</td>
+                            <td>30</td>
+                            <td>Hace 2 min</td>
+                            <td class="dashboard-action">Abrir →</td>
+                          </tr>
+
+                          <tr>
+                            <td>Grupo Delta</td>
+                            <td>
+                              <span class="status">Estable</span>
+                            </td>
+                            <td>94</td>
+                            <td>0</td>
+                            <td>40</td>
+                            <td>Hace 1 min</td>
+                            <td class="dashboard-action">Abrir →</td>
+                          </tr>
+
+                          <tr>
+                            <td>Oficina Sur</td>
+                            <td>
+                              <span class="status">Estable</span>
+                            </td>
+                            <td>98</td>
+                            <td>0</td>
+                            <td>26</td>
+                            <td>Hace 5 min</td>
+                            <td class="dashboard-action">Abrir →</td>
+                          </tr>
+
+                        </tbody>
+
+                      </table>
+
+                    </div>
+
+                  </div>
+
+                </div>
+
               </div>
+
+              <span class="project-number">
+                02 / Datos de ejemplo
+              </span>
+
             </div>
+
+            <div class="project-info">
+
+              <h3>Panel SOC</h3>
+
+              <span class="project-category">
+                Gestión de seguridad
+              </span>
+
+              <span class="project-toggle">+</span>
+
+            </div>
+
+          </summary>
+
+          <div class="project-content">
+
+            <p>
+              Panel centralizado de operaciones de seguridad
+              diseñado para equipos técnicos y proveedores
+              de servicios informáticos que gestionan múltiples
+              empresas. Permite supervisar el estado de cada
+              organización, consultar alertas, gestionar
+              vulnerabilidades y acceder a informes desde
+              un único entorno de trabajo.
+            </p>
+
+            <div class="tags">
+              <span>SOC</span>
+              <span>Multicliente</span>
+              <span>Alertas</span>
+              <span>Informes</span>
+            </div>
+
+            <a href="https://app.sentriasec.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="project-link">
+              Acceder al panel ↗
+            </a>
+
+            <button type="button"
+              class="zoom-button"
+              data-preview="soc-preview"
+              data-title="Panel SOC">
+              Ampliar panel ↗
+            </button>
+
           </div>
 
-          <!-- Línea 2: Servicios pyme -->
-          <div class="eco-side">
-            <div class="eco-col-title">Línea 2 · Servicios a pymes</div>
-            <div class="eco-box">
-              <h4>Software a medida</h4>
-              <p>Aplicaciones para gestionar el día a día de un negocio: personal, recursos, reservas. Una línea independiente del agente.</p>
-              <p style="margin-top:0.7rem;color:var(--ink);font-weight:600;">Ejemplo real: PuntaCana Vip</p>
-              <p style="margin-top:0.2rem;">Reservas online, panel para el equipo y control de caja para una barbería.</p>
-              <span class="eco-chip">A medida · en producción</span>
+        </details>
+
+        <!-- =====================================
+             03 · PANEL RRHH
+        ====================================== -->
+
+        <details class="project" id="panel-rrhh">
+
+          <summary>
+
+            <div class="project-visual rrhh-background"
+              id="rrhh-preview">
+
+              <div class="dashboard mockup" aria-hidden="true">
+
+                <div class="dashboard-header">
+
+                  <strong>SentriaSec</strong>
+                  <b>Panel RRHH</b>
+
+                  <div class="dashboard-avatar">PS</div>
+
+                </div>
+
+                <div class="dashboard-body">
+
+                  <div class="dashboard-sidebar">
+
+                    <small>PERSONAS</small>
+
+                    <div class="selected">Resumen</div>
+                    <div>Organigrama</div>
+                    <div>Personas</div>
+                    <div>Solicitudes</div>
+
+                    <small>ORGANIZACIÓN</small>
+
+                    <div>Horarios</div>
+                    <div>Bolsa de horas</div>
+                    <div>Recursos</div>
+
+                    <small>PLANIFICACIÓN</small>
+
+                    <div>Calendario personal</div>
+                    <div>Vista de equipo</div>
+                    <div>Ausencias</div>
+                    <div>Vacaciones</div>
+                    <div>Festivos</div>
+
+                    <small>ADMINISTRACIÓN</small>
+
+                    <div>Accesos</div>
+
+                  </div>
+
+                  <div class="dashboard-main">
+
+                    <div class="dashboard-title">
+                      <h4>Resumen</h4>
+                    </div>
+
+                    <div class="dashboard-kpis hr">
+
+                      <div class="dashboard-kpi">
+                        <span>Personas activas</span>
+                        <strong>28</strong>
+                      </div>
+
+                      <div class="dashboard-kpi">
+                        <span>Altas pendientes</span>
+                        <strong class="warning">2</strong>
+                      </div>
+
+                      <div class="dashboard-kpi">
+                        <span>Equipos asignados</span>
+                        <strong>24 / 30</strong>
+                      </div>
+
+                      <div class="dashboard-kpi">
+                        <span>Horas de equipo</span>
+                        <strong>1.284 h</strong>
+                      </div>
+
+                      <div class="dashboard-kpi">
+                        <span>Bolsa en aviso</span>
+                        <strong class="warning">1</strong>
+                      </div>
+
+                    </div>
+
+                    <div class="dashboard-table">
+
+                      <h5>Solicitudes recientes</h5>
+
+                      <table>
+
+                        <thead>
+
+                          <tr>
+                            <th>Persona</th>
+                            <th>Departamento</th>
+                            <th>Tipo</th>
+                            <th>Fecha</th>
+                            <th>Estado</th>
+                          </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                          <tr>
+                            <td>Alba M.</td>
+                            <td>Diseño</td>
+                            <td>Vacaciones</td>
+                            <td>14 dic</td>
+                            <td>
+                              <span class="status pending">
+                                Pendiente
+                              </span>
+                            </td>
+                          </tr>
+
+                          <tr>
+                            <td>Leo R.</td>
+                            <td>Operaciones</td>
+                            <td>Ausencia</td>
+                            <td>13 dic</td>
+                            <td>
+                              <span class="status">Aprobada</span>
+                            </td>
+                          </tr>
+
+                          <tr>
+                            <td>Inés S.</td>
+                            <td>Finanzas</td>
+                            <td>Vacaciones</td>
+                            <td>12 dic</td>
+                            <td>
+                              <span class="status">Aprobada</span>
+                            </td>
+                          </tr>
+
+                          <tr>
+                            <td>Bruno G.</td>
+                            <td>Soporte</td>
+                            <td>Ausencia</td>
+                            <td>11 dic</td>
+                            <td>
+                              <span class="status pending">
+                                Pendiente
+                              </span>
+                            </td>
+                          </tr>
+
+                          <tr>
+                            <td>Vera P.</td>
+                            <td>Diseño</td>
+                            <td>Vacaciones</td>
+                            <td>10 dic</td>
+                            <td>
+                              <span class="status">Aprobada</span>
+                            </td>
+                          </tr>
+
+                          <tr>
+                            <td>Álex D.</td>
+                            <td>Operaciones</td>
+                            <td>Ausencia</td>
+                            <td>09 dic</td>
+                            <td>
+                              <span class="status">Aprobada</span>
+                            </td>
+                          </tr>
+
+                        </tbody>
+
+                      </table>
+
+                    </div>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+              <span class="project-number">
+                03 / Datos de ejemplo
+              </span>
+
             </div>
+
+            <div class="project-info">
+
+              <h3>Panel RRHH</h3>
+
+              <span class="project-category">
+                Gestión de personal
+              </span>
+
+              <span class="project-toggle">+</span>
+
+            </div>
+
+          </summary>
+
+          <div class="project-content">
+
+            <p>
+              Módulo de recursos humanos integrado en SentriaSec
+              que facilita la gestión del personal y los recursos
+              de una organización. Permite administrar empleados,
+              consultar el organigrama, gestionar horarios,
+              planificar vacaciones y tramitar solicitudes
+              desde una interfaz centralizada.
+            </p>
+
+            <div class="tags">
+              <span>Recursos humanos</span>
+              <span>Organigrama</span>
+              <span>Horarios</span>
+              <span>Vacaciones</span>
+            </div>
+
+            <button type="button"
+              class="zoom-button"
+              data-preview="rrhh-preview"
+              data-title="Panel RRHH">
+              Ampliar panel ↗
+            </button>
+
           </div>
 
-        </div>
-      </div>
+        </details>
+
+        <!-- =====================================
+             04 · PUNTACANA VIP
+        ====================================== -->
+
+        <details class="project" id="puntacana">
+
+          <summary>
+
+            <div class="project-visual barber-background">
+
+              <div class="phone mockup" aria-hidden="true">
+
+                <div class="phone-status">
+                  <span>09:41</span>
+                  <span>● ● ●</span>
+                </div>
+
+                <h4>
+                  PuntaCana<br>
+                  Vip.
+                </h4>
+
+                <small>RESERVA TU CITA</small>
+
+                <div class="phone-service">
+                  <span>Corte clásico</span>
+                  <span>✓</span>
+                </div>
+
+                <div class="phone-service">
+                  <span>Corte y barba</span>
+                  <span>+</span>
+                </div>
+
+                <div class="phone-service">
+                  <span>Arreglo de barba</span>
+                  <span>+</span>
+                </div>
+
+                <div class="phone-button">
+                  Elegir hora →
+                </div>
+
+              </div>
+
+              <span class="project-number">
+                04 / PuntaCana Vip
+              </span>
+
+            </div>
+
+            <div class="project-info">
+
+              <h3>PuntaCana Vip</h3>
+
+              <span class="project-category">
+                Reservas online
+              </span>
+
+              <span class="project-toggle">+</span>
+
+            </div>
+
+          </summary>
+
+          <div class="project-content">
+
+            <p>
+              Aplicación web desarrollada a medida para una
+              barbería que permite gestionar las reservas de
+              sus clientes, asignar automáticamente los
+              profesionales disponibles y organizar la agenda
+              diaria del establecimiento. Incluye un panel de
+              administración, gestión de caja del billar y
+              notificaciones automáticas mediante Telegram.
+            </p>
+
+            <div class="tags">
+              <span>Aplicación web</span>
+              <span>Reservas</span>
+              <span>Gestión de negocio</span>
+              <span>Automatización</span>
+            </div>
+
+          </div>
+
+        </details>
+
+      </main>
+
     </section>
 
-    <!-- Proyectos (portfolio) -->
-    <section id="proyectos">
-      <div class="container">
-        <div class="section-header">
-          <div class="subtitle">Portfolio</div>
-          <h2>Proyectos</h2>
-          <p>Una muestra de lo que construimos. Productos reales, en uso, desarrollados de principio a fin por Project SAU.</p>
-        </div>
-        <div class="card-grid-3">
+    <!-- ==========================================
+         EL ESTUDIO
+    =========================================== -->
 
-          <div class="glass-card reveal">
-            <span class="proj-status">En producción</span>
-            <span class="proj-meta">App de reservas</span>
-            <h3>PuntaCana Vip</h3>
-            <p>Plataforma de reservas para una barbería: cita online con asignación automática de barbero, panel para el equipo, control de caja del billar y avisos al instante por Telegram.</p>
-            <div class="proj-tags">
-              <span class="badge-tag">FastAPI</span>
-              <span class="badge-tag">SQLite</span>
-              <span class="badge-tag">PWA</span>
-            </div>
-            <div class="proj-result">Sin llamadas ni registro: el cliente reserva en segundos y el negocio lo gestiona todo desde un panel.</div>
-          </div>
+    <section class="studio" id="estudio">
 
-          <div class="glass-card reveal">
-            <span class="proj-status">En producción</span>
-            <span class="proj-meta">Ciberseguridad · SOC</span>
-            <h3>SentriaSec</h3>
-            <p>Ecosistema de seguridad endpoint marca blanca: agente ligero en cada equipo, panel SOC multi-cliente y módulo de RRHH, con cumplimiento normativo integrado.</p>
-            <div class="proj-tags">
-              <span class="badge-tag">Agente endpoint</span>
-              <span class="badge-tag">SOC</span>
-              <span class="badge-tag">Marca blanca</span>
-            </div>
-            <div class="proj-result">Detección, aislamiento y respuesta remota con cumplimiento ISO 27001, ENS, RGPD, DORA y NIS2.</div>
-          </div>
+      <h2>El estudio</h2>
 
-          <div class="glass-card reveal">
-            <span class="proj-status">Integrado</span>
-            <span class="proj-meta">Gestión · RRHH</span>
-            <h3>Panel RRHH</h3>
-            <p>Módulo de recursos humanos del ecosistema SentriaSec: fichas de empleados, organigrama, control horario y estados, con acceso por organización.</p>
-            <div class="proj-tags">
-              <span class="badge-tag">FastAPI</span>
-              <span class="badge-tag">Add-on</span>
-              <span class="badge-tag">Multi-org</span>
-            </div>
-            <div class="proj-result">La gestión de personas y la seguridad del endpoint, unificadas en un mismo panel.</div>
-          </div>
+      <p>
+        Project SAU es un estudio de desarrollo de software
+        especializado en la creación de soluciones digitales
+        para empresas y profesionales. Nuestra actividad abarca
+        desde el desarrollo de productos propios de ciberseguridad
+        y herramientas de gestión empresarial hasta la creación
+        de aplicaciones web adaptadas a las necesidades de cada
+        negocio. Trabajamos directamente con las personas que
+        utilizarán nuestras soluciones para comprender sus procesos,
+        identificar oportunidades de mejora y desarrollar herramientas
+        que simplifiquen su trabajo diario. Nos encargamos de todas
+        las etapas del proyecto, desde el análisis inicial y el diseño
+        de la interfaz hasta la programación, las pruebas, la puesta
+        en marcha y el mantenimiento posterior, con el objetivo de
+        ofrecer soluciones útiles, intuitivas y capaces de evolucionar
+        junto a cada empresa.
+      </p>
 
-        </div>
-      </div>
+      <a href="mailto:xprojectsau@gmail.com"
+        class="studio-contact">
+        xprojectsau@gmail.com ↗
+      </a>
+
     </section>
 
-    <!-- Nueva iniciativa: Observatorio / MGTM -->
-    <section id="observatorio">
-      <div class="container">
-        <div class="section-header">
-          <div class="subtitle">Nueva iniciativa</div>
-          <h2>Medimos la gestión tecnológica de la microempresa</h2>
-          <p>Además de nuestros proyectos, hemos abierto una línea de investigación propia: un modelo (MGTM) y un índice (IGTM) para que cualquier microempresa mida y mejore cómo gestiona su tecnología. Con una autoevaluación gratuita.</p>
-        </div>
-        <div class="card-grid-3">
-          <div class="glass-card reveal">
-            <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></div>
-            <h3>MGTM</h3>
-            <p>El modelo: 10 dimensiones y 5 niveles de madurez adaptados a la microempresa.</p>
-            <a href="/mgtm/" style="color:var(--accent);font-weight:600;text-decoration:none;font-size:0.85rem;">Ver modelo &rarr;</a>
-          </div>
-          <div class="glass-card reveal">
-            <div class="card-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-            <h3>IGTM</h3>
-            <p>El índice: tu madurez tecnológica resumida en un número de 0 a 100.</p>
-            <a href="/igtm/" style="color:var(--accent);font-weight:600;text-decoration:none;font-size:0.85rem;">Ver índice &rarr;</a>
-          </div>
-          <div class="glass-card reveal">
-            <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg></div>
-            <h3>Observatorio</h3>
-            <p>La iniciativa de investigación sobre la gestión tecnológica de la microempresa española.</p>
-            <a href="/observatorio/" style="color:var(--accent);font-weight:600;text-decoration:none;font-size:0.85rem;">Ver observatorio &rarr;</a>
-          </div>
-        </div>
-        <div style="text-align:center;margin-top:2.4rem;">
-          <a href="/autoevaluacion/" class="btn btn-primary">Haz tu evaluación gratuita</a>
-        </div>
-      </div>
-    </section>
+    <!-- PIE DE PÁGINA -->
 
-    <!-- Como trabajamos -->
-    <section class="section-alt" id="proceso">
-      <div class="container">
-        <div class="section-header">
-          <div class="subtitle">Nuestro método</div>
-          <h2>Cómo trabajamos</h2>
-          <p>Cada proyecto sigue un proceso claro. Sin improvisar, sin vender lo que no existe.</p>
-        </div>
-        <div class="steps-grid">
-          <div class="step-card reveal">
-            <div class="step-number">1</div>
-            <h3>Análisis</h3>
-            <p>Entendemos el problema real, mapeamos requisitos y definimos alcance.</p>
-          </div>
-          <div class="step-card reveal">
-            <div class="step-number">2</div>
-            <h3>Desarrollo</h3>
-            <p>Construimos el producto internamente. Iteraciones rápidas, pruebas continuas.</p>
-          </div>
-          <div class="step-card reveal">
-            <div class="step-number">3</div>
-            <h3>Despliegue</h3>
-            <p>Instalación, configuración y puesta en marcha en entornos reales.</p>
-          </div>
-          <div class="step-card reveal">
-            <div class="step-number">4</div>
-            <h3>Soporte</h3>
-            <p>Monitorización continua, actualizaciones y evolución del producto.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CTA -->
-    <section class="cta-section" id="contacto">
-      <div class="cta-inner">
-        <h2>¿Tienes un proyecto en mente?</h2>
-        <p>Tanto si necesitas proteger tus equipos, un panel para gestionar varios clientes o una aplicación a medida para tu negocio, hablemos. Te decimos qué es viable y cómo lo haríamos.</p>
-        <div class="cta-buttons">
-          <a href="mailto:xprojectsau@gmail.com" class="btn btn-primary">Escríbenos</a>
-          <a href="https://www.linkedin.com/in/project-sau-10a781400/" class="btn btn-outline">LinkedIn</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Footer -->
     <footer>
-      <div class="footer-content">
-        <div class="footer-brand">
-          <h3>Project SAU</h3>
-          <p>Estudio de software a medida: ecosistema de ciberseguridad (agente, SOC, RRHH) en marca blanca, y software a medida para pymes. Con sede en España.</p>
-        </div>
-        <div class="footer-column">
-          <h4>Explora</h4>
-          <ul>
-            <li><a href="#servicios">Servicios</a></li>
-            <li><a href="#ecosistema">Ecosistema</a></li>
-            <li><a href="#proyectos">Proyectos</a></li>
-            <li><a href="/observatorio/">Observatorio</a></li>
-            <li><a href="/autoevaluacion/">Autoevaluación</a></li>
-          </ul>
-        </div>
-        <div class="footer-column">
-          <h4>Producto</h4>
-          <ul>
-            <li><a href="https://sentriasec.com">SentriaSec</a></li>
-            <li><a href="https://app.sentriasec.com">Panel SOC</a></li>
-            <li><a href="https://github.com/xprojectsau">GitHub</a></li>
-          </ul>
-        </div>
-        <div class="footer-column">
-          <h4>Contacto</h4>
-          <ul>
-            <li><a href="mailto:xprojectsau@gmail.com">xprojectsau@gmail.com</a></li>
-            <li><a href="https://www.linkedin.com/in/project-sau-10a781400/">LinkedIn</a></li>
-          </ul>
-        </div>
+
+      <strong>
+        © <span id="year"></span> Project SAU
+      </strong>
+
+      <div class="footer-links">
+
+        <a href="https://github.com/xprojectsau"
+          target="_blank"
+          rel="noopener noreferrer">
+          GitHub ↗
+        </a>
+
+        <a href="https://www.linkedin.com/in/project-sau-10a781400/"
+          target="_blank"
+          rel="noopener noreferrer">
+          LinkedIn ↗
+        </a>
+
+        <a href="/legal/aviso-legal/">
+          Aviso legal
+        </a>
+
+        <a href="/legal/privacidad/">
+          Privacidad
+        </a>
+
+        <a href="/legal/cookies/">
+          Cookies
+        </a>
+
       </div>
-      <div class="footer-bottom">
-        &copy; 2026 Project SAU &nbsp;|&nbsp;
-        <a href="/legal/aviso-legal/">Aviso Legal</a> &nbsp;|&nbsp;
-        <a href="/legal/privacidad/">Privacidad</a> &nbsp;|&nbsp;
-        <a href="/legal/cookies/">Cookies</a>
-      </div>
+
     </footer>
 
   </div>
 
+  <!-- VISOR DE PANELES -->
+
+  <dialog id="previewModal"
+    aria-labelledby="modalTitle">
+
+    <div class="modal-toolbar">
+
+      <strong id="modalTitle">
+        Vista del producto
+      </strong>
+
+      <button type="button" id="closeModal">
+        Cerrar ×
+      </button>
+
+    </div>
+
+    <div class="modal-content" id="modalContent"></div>
+
+  </dialog>
+
+  <!-- ==========================================
+       JAVASCRIPT
+  =========================================== -->
+
   <script>
-  (function(){
-    var nav = document.querySelector('nav');
-    window.addEventListener('scroll', function(){ nav.classList.toggle('scrolled', window.scrollY > 40); });
-  })();
-  (function(){
-    var obs = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); } });
-    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
-    document.querySelectorAll('.reveal').forEach(function(el){ obs.observe(el); });
-  })();
-  document.querySelectorAll('a[href^="#"]').forEach(function(a){
-    a.addEventListener('click', function(e){
-      var h = this.getAttribute('href');
-      if(h !== '#' && document.querySelector(h)){ e.preventDefault(); document.querySelector(h).scrollIntoView({ behavior: 'smooth' }); }
+
+    // Año automático del pie de página.
+
+    document.getElementById('year').textContent =
+      new Date().getFullYear();
+
+
+    // Selector de vista del portfolio.
+
+    const portfolio = document.getElementById('portfolio');
+
+    const galleryButton =
+      document.getElementById('galleryButton');
+
+    const listButton =
+      document.getElementById('listButton');
+
+
+    function changeView(view) {
+
+      const isList = view === 'list';
+
+      portfolio.classList.toggle('list', isList);
+
+      galleryButton.classList.toggle('active', !isList);
+
+      listButton.classList.toggle('active', isList);
+
+      galleryButton.setAttribute(
+        'aria-pressed',
+        String(!isList)
+      );
+
+      listButton.setAttribute(
+        'aria-pressed',
+        String(isList)
+      );
+
+    }
+
+
+    galleryButton.addEventListener('click', () => {
+      changeView('gallery');
     });
-  });
+
+
+    listButton.addEventListener('click', () => {
+      changeView('list');
+    });
+
+
+    // Ampliación de los paneles.
+
+    const modal = document.getElementById('previewModal');
+
+    const modalContent =
+      document.getElementById('modalContent');
+
+    const modalTitle =
+      document.getElementById('modalTitle');
+
+    const closeModal =
+      document.getElementById('closeModal');
+
+
+    document.querySelectorAll('.zoom-button')
+      .forEach(button => {
+
+        button.addEventListener('click', () => {
+
+          const original = document.getElementById(
+            button.dataset.preview
+          );
+
+          const preview = original.cloneNode(true);
+
+          preview.removeAttribute('id');
+
+          const dashboard =
+            preview.querySelector('.dashboard');
+
+          if (dashboard) {
+            dashboard.removeAttribute('aria-hidden');
+          }
+
+          modalContent.replaceChildren(preview);
+
+          modalTitle.textContent =
+            button.dataset.title + ' · Datos de ejemplo';
+
+          modal.showModal();
+
+          modalContent.scrollLeft = 0;
+          modalContent.scrollTop = 0;
+
+        });
+
+      });
+
+
+    closeModal.addEventListener('click', () => {
+      modal.close();
+    });
+
+
+    modal.addEventListener('click', event => {
+
+      if (event.target === modal) {
+        modal.close();
+      }
+
+    });
+
   </script>
+
 </body>
 </html>
